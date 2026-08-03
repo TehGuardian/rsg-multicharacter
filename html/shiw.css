@@ -1,0 +1,203 @@
+.shiw-layout {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(15, 12, 9, 0.18) 0%, rgba(8, 6, 5, 0.82) 85%);
+    font-family: 'Philosopher', serif;
+    font-size: clamp(12px, 0.75vw, 14px);
+    --inv-paper: #e0d7c6;
+    --inv-paper-soft: #ebe4d4;
+    --inv-paper-line: #c9c2b0;
+    --inv-accent: #a89860;
+    --inv-accent-soft: rgba(168, 152, 96, 0.32);
+    --inv-accent-bg: rgba(168, 152, 96, 0.12);
+    --inv-accent-bg-strong: rgba(168, 152, 96, 0.22);
+    --inv-text: #e0d7c6;
+    --inv-text-soft: rgba(224, 215, 198, 0.85);
+    --inv-text-muted: rgba(224, 215, 198, 0.58);
+    --inv-bg: rgba(12, 10, 6, 0.95);
+    --inv-slot-hover: linear-gradient(135deg, rgba(139, 0, 0, 0.25) 0%, rgba(139, 0, 0, 0.08) 100%);
+}
+
+.container {
+    display: none;
+}
+
+.main-screen {
+    position: absolute;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+}
+
+.top-actions {
+    position: absolute;
+    top: 0.8vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.6rem;
+    z-index: 20;
+}
+
+.character-btn {
+    border: none;
+    background: var(--inv-accent-bg-strong);
+    color: var(--inv-paper);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    padding: 0.5rem 0.75rem;
+    min-width: 11.6rem;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 8px;
+    transition: background 0.15s, border-color 0.15s;
+    box-shadow: none;
+    font-family: 'Philosopher', serif;
+}
+
+.character-btn:hover {
+    background: rgba(168, 152, 96, 0.32);
+}
+
+.action-enter { display: none; }
+
+.characters-list {
+    position: absolute;
+    display: block;
+    left: 50%;
+    transform: translate(-50%, 10%);
+    top: auto;
+    bottom: 2.1%;
+    width: min(74rem, 96vw);
+    min-height: 8.15rem;
+    padding: 0.72rem 0.78rem;
+    border: none;
+    border-radius: 10px;
+    background: transparent !important;
+    overflow: hidden;
+    box-shadow: none;
+    font-family: 'Philosopher', serif;
+    color: var(--inv-text);
+}
+
+.character-list-header {
+    margin-bottom: 0.75rem;
+}
+
+.character-list-header > p {
+    margin: 0;
+    color: #e5d2ab;
+    font-size: 1.1rem;
+    font-family: 'Philosopher', serif;
+}
+
+.characters-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.95rem !important;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+}
+
+.character {
+    height: 3.25rem;
+    min-height: 3.25rem;
+    width: calc((100% - 3.8rem) / 5);
+    min-width: 0;
+    margin: 0;
+    border: none;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.46);
+    border: 1px solid rgba(201, 194, 176, 0.35) !important;
+    padding: 0.29rem 0.42rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--inv-text-soft);
+    font-family: 'Philosopher', serif;
+}
+
+.character:hover {
+    background: rgba(0, 0, 0, 0.58);
+    border-color: rgba(201, 194, 176, 0.55) !important;
+}
+
+.char-selected {
+    background: var(--inv-slot-hover);
+    border-color: rgba(224, 215, 198, 0.75) !important;
+    box-shadow: none !important;
+}
+
+#slot-name {
+    position: static;
+    display: block;
+    line-height: 1.25;
+    left: 0;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--inv-paper-soft);
+    font-family: 'Philosopher', serif;
+    margin: 0;
+}
+
+#cid {
+    float: none;
+    right: auto;
+    line-height: 1.25;
+    display: block;
+    opacity: 0.7;
+    font-size: 0.68rem;
+    margin-top: 0.08rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--inv-text-muted);
+    font-family: 'Philosopher', serif;
+}
+
+/* Removing frames/strokes that come from the old one style.css */
+.characters-list,
+.character,
+.character-btn,
+.character-list-header,
+#play {
+    outline: none !important;
+    border-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.character,
+.character:focus,
+.character:focus-visible,
+.character:active,
+.character:hover,
+.char-selected {
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+.characters-list,
+.characters-list * {
+    color: var(--inv-text) !important;
+    font-family: 'Philosopher', serif !important;
+}
+
+.characters-list #cid {
+    color: var(--inv-text-muted) !important;
+}
+
+/* Completely remove the background of the container under the slots */
+.characters-list {
+    background-image: none !important;
+    backdrop-filter: none !important;
+}

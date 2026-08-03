@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+    <link href="reset.css" rel="stylesheet">
+    <link href="shiw.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>Character selection</title>
+</head>
+<body>
+    <div class="container">
+        <div class="main-screen shiw-layout">
+            <div class="welcomescreen">
+                <div class="loading-rondje">
+                    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+                    <p id="loading-text">Loading Characters</p>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button class="character-btn action-enter" id="play"><span id="play-text">Choose a character</span></button>
+            </div>
+
+            <div class="characters-list"></div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="profanity.js"></script>
+    <script type="text/javascript" src="shiw.js"></script>
+</body>
+</html>
